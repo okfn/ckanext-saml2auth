@@ -15,7 +15,6 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """
 
-import os
 from collections import defaultdict
 
 import pytest
@@ -28,9 +27,6 @@ from ckanext.saml2auth.interfaces import ISaml2Auth
 from ckanext.saml2auth.tests.test_blueprint_get_request import (
     _prepare_unsigned_response
 )
-
-here = os.path.dirname(os.path.abspath(__file__))
-extras_folder = os.path.join(here, 'extras')
 
 
 class ExampleISaml2AuthPlugin(plugins.SingletonPlugin):
@@ -77,14 +73,7 @@ class ExampleISaml2AuthPlugin(plugins.SingletonPlugin):
         return resp
 
 
-@pytest.mark.ckan_config(u'ckan.plugins', u'saml2auth')
 @pytest.mark.usefixtures(u'clean_db', u'with_plugins')
-@pytest.mark.ckan_config(u'ckanext.saml2auth.entity_id', u'urn:gov:gsa:SAML:2.0.profiles:sp:sso:test:entity')
-@pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.location', u'local')
-@pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.local_path', os.path.join(extras_folder, 'provider0', 'idp.xml'))
-@pytest.mark.ckan_config(u'ckanext.saml2auth.want_response_signed', u'False')
-@pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_signed', u'False')
-@pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_or_response_signed', u'False')
 class TestInterface(object):
 
     def test_after_login_is_called(self, app):

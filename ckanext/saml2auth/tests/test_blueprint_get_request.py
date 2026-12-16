@@ -65,15 +65,9 @@ def _prepare_unsigned_response():
 
 
 @pytest.mark.usefixtures(u'clean_db', u'clean_index')
-@pytest.mark.ckan_config(u'ckan.plugins', u'saml2auth')
 class TestGetRequest:
     """ test getting request from external source """
 
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.location', u'local')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.local_path', os.path.join(extras_folder, 'provider0', 'idp.xml'))
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_response_signed', u'False')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_signed', u'False')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_or_response_signed', u'False')
     def test_empty_request(self, app):
 
         url = '/acs'
@@ -84,11 +78,6 @@ class TestGetRequest:
         assert 400 == response.status_code
         assert u'Empty login request' in response
 
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.location', u'local')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.local_path', os.path.join(extras_folder, 'provider0', 'idp.xml'))
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_response_signed', u'False')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_signed', u'False')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_or_response_signed', u'False')
     def test_bad_request(self, app):
 
         url = '/acs'
@@ -99,12 +88,6 @@ class TestGetRequest:
         assert 400 == response.status_code
         assert u'Bad login request' in response
 
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.entity_id', u'urn:gov:gsa:SAML:2.0.profiles:sp:sso:test:entity')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.location', u'local')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.local_path', os.path.join(extras_folder, 'provider0', 'idp.xml'))
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_response_signed', u'False')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_signed', u'False')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_or_response_signed', u'False')
     def test_unsigned_request(self, app):
 
         encoded_response = _prepare_unsigned_response()
@@ -276,11 +259,7 @@ class TestGetRequest:
         self.key_str = key_str
         self.cert_str = cert_str
 
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.entity_id', u'urn:gov:gsa:SAML:2.0.profiles:sp:sso:test:entity')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.location', u'local')
     @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.local_path', os.path.join(extras_folder, 'provider1', 'idp.xml'))
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_response_signed', u'False')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_signed', u'False')
     @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_or_response_signed', u'True')
     @pytest.mark.ckan_config(u'ckanext.saml2auth.key_file_path', os.path.join(extras_folder, 'provider1', 'mykey.pem'))
     @pytest.mark.ckan_config(u'ckanext.saml2auth.cert_file_path', os.path.join(extras_folder, 'provider1', 'mycert.pem'))
@@ -338,11 +317,7 @@ class TestGetRequest:
         response = app.post(url=url, params=data)
         assert 200 == response.status_code
 
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.entity_id', u'urn:gov:gsa:SAML:2.0.profiles:sp:sso:test:entity')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.location', u'local')
     @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.local_path', os.path.join(extras_folder, 'provider1', 'idp.xml'))
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_response_signed', u'False')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_signed', u'False')
     @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_or_response_signed', u'True')
     @pytest.mark.ckan_config(u'ckanext.saml2auth.key_file_path', os.path.join(extras_folder, 'provider1', 'mykey.pem'))
     @pytest.mark.ckan_config(u'ckanext.saml2auth.cert_file_path', os.path.join(extras_folder, 'provider1', 'mycert.pem'))
@@ -397,12 +372,6 @@ class TestGetRequest:
         response = app.post(url=url, params=data)
         assert 200 == response.status_code
 
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.entity_id', u'urn:gov:gsa:SAML:2.0.profiles:sp:sso:test:entity')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.location', u'local')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.local_path', os.path.join(extras_folder, 'provider0', 'idp.xml'))
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_response_signed', u'False')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_signed', u'False')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_or_response_signed', u'False')
     def test_user_fullname_using_first_last_name(self, app):
 
         encoded_response = _prepare_unsigned_response()
@@ -420,12 +389,6 @@ class TestGetRequest:
 
         assert user.fullname == 'John Smith'
 
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.entity_id', u'urn:gov:gsa:SAML:2.0.profiles:sp:sso:test:entity')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.location', u'local')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.local_path', os.path.join(extras_folder, 'provider0', 'idp.xml'))
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_response_signed', u'False')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_signed', u'False')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_or_response_signed', u'False')
     @pytest.mark.ckan_config(u'ckanext.saml2auth.user_fullname', u'fullname')
     @pytest.mark.ckan_config(u'ckanext.saml2auth.user_firstname', None)
     @pytest.mark.ckan_config(u'ckanext.saml2auth.user_lastname', None)
@@ -446,12 +409,6 @@ class TestGetRequest:
 
         assert user.fullname == 'John Smith (Operations)'
 
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.entity_id', u'urn:gov:gsa:SAML:2.0.profiles:sp:sso:test:entity')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.location', u'local')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.local_path', os.path.join(extras_folder, 'provider0', 'idp.xml'))
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_response_signed', u'False')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_signed', u'False')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_or_response_signed', u'False')
     def test_relay_state_redirects_to_local_page(self, app):
 
         encoded_response = _prepare_unsigned_response()
@@ -465,12 +422,6 @@ class TestGetRequest:
 
         assert response.headers['Location'] == 'http://test.ckan.net/dataset/my-dataset'
 
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.entity_id', u'urn:gov:gsa:SAML:2.0.profiles:sp:sso:test:entity')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.location', u'local')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.local_path', os.path.join(extras_folder, 'provider0', 'idp.xml'))
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_response_signed', u'False')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_signed', u'False')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_or_response_signed', u'False')
     def test_no_relay_state_redirects_to_fallback_default(self, app):
 
         encoded_response = _prepare_unsigned_response()
@@ -483,12 +434,6 @@ class TestGetRequest:
 
         assert response.headers['Location'] == 'http://test.ckan.net/user/me'
 
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.entity_id', u'urn:gov:gsa:SAML:2.0.profiles:sp:sso:test:entity')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.location', u'local')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.local_path', os.path.join(extras_folder, 'provider0', 'idp.xml'))
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_response_signed', u'False')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_signed', u'False')
-    @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_or_response_signed', u'False')
     @pytest.mark.ckan_config(u'ckanext.saml2auth.default_fallback_endpoint', 'dataset.search')
     def test_no_relay_state_redirects_to_fallback_config(self, app):
 

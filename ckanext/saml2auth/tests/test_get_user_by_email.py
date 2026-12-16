@@ -23,7 +23,6 @@ def tdv_data():
 
 
 @pytest.mark.usefixtures(u'clean_db', u'clean_index')
-@pytest.mark.ckan_config(u'ckan.plugins', u'saml2auth')
 class TestDatasetViews(object):
     def test_get_user_by_email_empty(self, tdv_data):
         """ The the function _get_user_by_email for empty response """

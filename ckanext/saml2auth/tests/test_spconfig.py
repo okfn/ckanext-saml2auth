@@ -23,7 +23,6 @@ from ckanext.saml2auth.spconfig import get_config
 from ckanext.saml2auth.views.saml2auth import _get_requested_authn_contexts
 
 
-@pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.location', u'local')
 @pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.local_path', '/path/to/idp.xml')
 def test_read_metadata_local_config():
     assert get_config()[u'metadata'][u'local'] == ['/path/to/idp.xml']
@@ -49,7 +48,6 @@ def test_read_metadata_remote_url():
     assert remote[u'cert'] == u'/path/to/local.cert'
 
 
-@pytest.mark.ckan_config(u'ckanext.saml2auth.want_response_signed', u'False')
 @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_signed', u'True')
 @pytest.mark.ckan_config(u'ckanext.saml2auth.want_assertions_or_response_signed', u'True')
 def test_signed_settings():

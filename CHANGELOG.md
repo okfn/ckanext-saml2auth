@@ -9,6 +9,7 @@
    default (`cookie`) the session lives in the cookie, and the server can not invalidate a copy of it.
  - [#20](https://github.com/okfn/ckanext-saml2auth/pull/20) Requires CKAN 2.11.6 or later
  - [#20](https://github.com/okfn/ckanext-saml2auth/pull/20) Tests: move the common settings to `test.ini`
+ - [#20](https://github.com/okfn/ckanext-saml2auth/pull/20) CI: test CKAN 2.11 with Python 3.11 and CKAN 2.12 with Python 3.14 (CKAN 2.11.8 dropped Python 3.10)
 
 # 1.3.9 2026-09-15
 

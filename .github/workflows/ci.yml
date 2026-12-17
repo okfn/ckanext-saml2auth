@@ -11,7 +11,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v4
         with:
-          python-version: '3.10'
+          python-version: '3.11'
 
       - name: Install flake8
         run: |
@@ -27,8 +27,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ['3.10', '3.11']
-        ckan-version: ["2.11", "2.12"]
+        include:
+          - ckan-version: "2.11"
+            python-version: "3.11"
+          - ckan-version: "2.12"
+            python-version: "3.14"
     name: Python ${{ matrix.python-version }} CKAN ${{ matrix.ckan-version }} extension test
 
     services:

@@ -7,7 +7,7 @@ A [CKAN](https://ckan.org) extension to enable Single Sign-On (SSO) for CKAN dat
 
 ## Requirements
 
-This extension works with CKAN 2.11+
+This extension works with CKAN 2.11.6+
 Note:
 - For CKAN 2.9 or older use v1.3.0 or older versions.
 - For CKAN 2.10 or older use v1.3.8 or older versions.
@@ -234,7 +234,7 @@ to PyPI follow these steps:
   [3]: https://gitter.im/keitaroinc/ckan?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge
   [Pypi]: https://img.shields.io/pypi/v/ckanext-saml2auth
   [4]: https://pypi.org/project/ckanext-saml2auth
-  [Python]: https://img.shields.io/badge/python-3.9%20|%203.10%20|%203.11-blue
+  [Python]: https://img.shields.io/badge/python-3.11%20|%203.14-blue
   [5]: https://www.python.org
-  [CKAN]: https://img.shields.io/badge/ckan-2.10%20|%202.11-yellow
+  [CKAN]: https://img.shields.io/badge/ckan-2.11%20|%202.12-yellow
   [6]: https://www.ckan.org

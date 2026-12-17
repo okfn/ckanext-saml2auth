@@ -4,7 +4,6 @@ from unittest import mock
 import os
 
 here = os.path.dirname(os.path.abspath(__file__))
-extras_folder = os.path.join(here, 'extras')
 responses_folder = os.path.join(here, 'responses')
 
 
@@ -16,8 +15,6 @@ def test_skip_external_logout():
     assert response is None
 
 
-@pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.location', u'local')
-@pytest.mark.ckan_config(u'ckanext.saml2auth.idp_metadata.local_path', os.path.join(extras_folder, 'provider0', 'idp.xml'))
 def test_perform_slo_no_subject_id():
     # Mock session
     with mock.patch('ckanext.saml2auth.plugin.session', {}), \

@@ -25,7 +25,7 @@ from flask import session, redirect, make_response
 
 import ckan.plugins as plugins
 import ckan.plugins.toolkit as toolkit
-from ckan.common import g
+from ckan.common import g, logout_user
 import ckan.lib.base as base
 
 from ckanext.saml2auth.views.saml2auth import saml2auth
@@ -100,15 +100,18 @@ class Saml2AuthPlugin(plugins.SingletonPlugin):
 
         response = _perform_slo()
 
-        if response:
-            domain = h.get_site_domain_for_cookie()
-            # Clear session cookie in the browser
-            response.set_cookie('ckan', domain=domain, expires=0)
-
         if g.userobj:
             log.info(u'User {0}<{1}> logged out successfully'.format(g.userobj.name, g.userobj.email))
         else:
             log.info(u'No user was logged in!')
+
+        # End the session in the server, not only in the browser. Flask expires
+        # the session cookie by itself when the session is empty.
+        session.clear()
+        if response:
+            # CKAN returns our response (the redirect to the IdP) right away and
+            # never gets to its own logout_user()
+            logout_user()
 
         return response
 

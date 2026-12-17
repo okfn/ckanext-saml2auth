@@ -32,7 +32,7 @@ then
     pip install setuptools==39.0.1
 fi
 
-python setup.py develop
+pip install -e .
 pip install -r requirements.txt
 pip install -r dev-requirements.txt
 cd -

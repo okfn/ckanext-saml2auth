@@ -29,7 +29,8 @@ import ckan.model as model
 import ckan.plugins as plugins
 import ckan.lib.dictization.model_dictize as model_dictize
 from ckan.lib import base, signals
-from ckan.common import config, g, request
+from ckan.common import config, g, login_user, request
+from ckan.views.user import regenerate_session, rotate_token
 
 from ckanext.saml2auth.spconfig import get_config as sp_config
 from ckanext.saml2auth import helpers as h
@@ -39,7 +40,6 @@ from ckanext.saml2auth.cache import set_subject_id, set_saml_session_info
 
 log = logging.getLogger(__name__)
 saml2auth = Blueprint(u'saml2auth', __name__)
-set_repoze_user = None
 
 
 def _get_requested_authn_contexts():
@@ -286,7 +286,7 @@ def acs():
 
     resp = toolkit.redirect_to(redirect_target)
 
-    _log_user_into_ckan(resp)
+    _log_user_into_ckan()
 
     set_saml_session_info(session, session_info)
     set_subject_id(session, session_info['name_id'])
@@ -297,13 +297,15 @@ def acs():
     return resp
 
 
-def _log_user_into_ckan(resp):
-    """ Log the user """
-
-    from ckan.common import login_user
-    log.info(u'User {0}<{1}> logged in successfully'.format(g.userobj.name, g.userobj.email))
+def _log_user_into_ckan():
+    """ Log the user in, with the same steps as the CKAN login views:
+        a new session id before the login (to avoid session fixation)
+        and a new CSRF token after it.
+    """
+    regenerate_session()
     login_user(g.userobj)
-    return
+    rotate_token()
+    log.info(u'User {0}<{1}> logged in successfully'.format(g.userobj.name, g.userobj.email))
 
 
 def saml2login():

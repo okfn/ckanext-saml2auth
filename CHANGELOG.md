@@ -1,4 +1,4 @@
-# Next release
+# 1.3.10 2026-12-17
 
  - [#20](https://github.com/okfn/ckanext-saml2auth/pull/20) End the CKAN session on logout when the logout continues in the IdP. The old session cookie
    kept working until it expired. Based on the fix in

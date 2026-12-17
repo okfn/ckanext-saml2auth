@@ -10,6 +10,8 @@
  - [#20](https://github.com/okfn/ckanext-saml2auth/pull/20) Requires CKAN 2.11.6 or later
  - [#20](https://github.com/okfn/ckanext-saml2auth/pull/20) Tests: move the common settings to `test.ini`
  - [#20](https://github.com/okfn/ckanext-saml2auth/pull/20) CI: test CKAN 2.11 with Python 3.11 and CKAN 2.12 with Python 3.14 (CKAN 2.11.8 dropped Python 3.10)
+ - [#21](https://github.com/okfn/ckanext-saml2auth/pull/21) Install `pysaml2>=7.5.5` from PyPI instead of the `peppelinux/pysaml2` fork. 7.5.5 includes
+   the fix we needed from [IdentityPython/pysaml2#1021](https://github.com/IdentityPython/pysaml2/pull/1021).
 
 # 1.3.9 2026-09-15
 
